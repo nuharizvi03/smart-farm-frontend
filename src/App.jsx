@@ -1,6 +1,11 @@
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom';
 
 import { AuthProvider } from './context/AuthContext';
 
@@ -9,32 +14,48 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import FarmerDashboardPage from './pages/FarmerDashboardPage';
+import ChangePasswordPage from './pages/ChangePasswordPage';
 
 import ProtectedRoute from './routes/ProtectedRoute';
+
 import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminUserManagementPage from './pages/admin/AdminUserManagementPage';
 
 function App() {
   return (
     <AuthProvider>
       <Router>
         <Routes>
-          {/* Main Landing Page */}
+          {/* Public Pages */}
           <Route path="/" element={<LandingPage />} />
-
-          {/* Authentication Pages */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-          {/* Farmer Portal */}
-          <Route path="/dashboard" element={<FarmerDashboardPage />} />
-          <Route path="/farmer/dashboard" element={<FarmerDashboardPage />} />
+          {/* Forced Password Change */}
+          <Route
+            path="/change-password"
+            element={<ChangePasswordPage />}
+          />
 
-          {/* Admin Portal - Admin Role Only */}
+          {/* Farmer Portal */}
+          <Route element={<ProtectedRoute allowedRoles={['farmer']} />}>
+            <Route path="/dashboard" element={<FarmerDashboardPage />} />
+            <Route path="/farmer/dashboard" element={<FarmerDashboardPage />} />
+          </Route>
+
+          {/* Admin Portal */}
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route path="/admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<AdminDashboardPage />} />
+              <Route
+                path="dashboard"
+                element={<AdminDashboardPage />}
+              />
+              <Route
+                path="users"
+                element={<AdminUserManagementPage />}
+              />
             </Route>
           </Route>
 
@@ -47,3 +68,55 @@ function App() {
 }
 
 export default App;
+
+// import React from 'react';
+// import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
+// import { AuthProvider } from './context/AuthContext';
+
+// import LandingPage from './pages/LandingPage';
+// import LoginPage from './pages/LoginPage';
+// import RegisterPage from './pages/RegisterPage';
+// import ForgotPasswordPage from './pages/ForgotPasswordPage';
+// import FarmerDashboardPage from './pages/FarmerDashboardPage';
+
+// import ProtectedRoute from './routes/ProtectedRoute';
+// import AdminLayout from './components/admin/AdminLayout';
+// import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+// import AdminUserManagementPage from './pages/admin/AdminUserManagementPage';
+
+// function App() {
+//   return (
+//     <AuthProvider>
+//       <Router>
+//         <Routes>
+//           {/* Main Landing Page */}
+//           <Route path="/" element={<LandingPage />} />
+
+//           {/* Authentication Pages */}
+//           <Route path="/login" element={<LoginPage />} />
+//           <Route path="/register" element={<RegisterPage />} />
+//           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+//           {/* Farmer Portal */}
+//           <Route path="/dashboard" element={<FarmerDashboardPage />} />
+//           <Route path="/farmer/dashboard" element={<FarmerDashboardPage />} />
+
+//           {/* Admin Portal - Admin Role Only */}
+//           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+//             <Route path="/admin" element={<AdminLayout />}>
+//               <Route path="dashboard" element={<AdminDashboardPage />} />
+//               <Route path="dashboard" element={<AdminDashboardPage />} />
+//               <Route path="users" element={<AdminUserManagementPage />} />
+//             </Route>
+//           </Route>
+
+//           {/* Unknown Routes */}
+//           <Route path="*" element={<Navigate to="/" replace />} />
+//         </Routes>
+//       </Router>
+//     </AuthProvider>
+//   );
+// }
+
+// export default App;

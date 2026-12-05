@@ -52,6 +52,26 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
+  const changePassword = async (passwordData) => {
+    const response = await api.post('/change-password', passwordData);
+
+    if (response.data?.success) {
+      setUser((previousUser) => {
+        if (!previousUser) return previousUser;
+
+        const updatedUser = {
+          ...previousUser,
+          must_change_password: false,
+        };
+
+        localStorage.setItem('farmwise_user', JSON.stringify(updatedUser));
+        return updatedUser;
+      });
+    }
+
+    return response.data;
+  };
+
   const register = async (userData) => {
     const response = await api.post('/register', userData);
     const { token: receivedToken, user: receivedUser } = response.data;
@@ -95,6 +115,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
+        changePassword,
       }}
     >
       {children}

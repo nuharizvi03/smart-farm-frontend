@@ -61,7 +61,12 @@ const LoginPage = () => {
         setSuccessMessage('Login successful! Redirecting...');
         const userRole = response.user?.role;
         setTimeout(() => {
-          if (userRole === 'admin') {
+          if (
+            response.must_change_password ||
+            response.user?.must_change_password
+          ) {
+            navigate('/change-password');
+          } else if (userRole === 'admin') {
             navigate('/admin/dashboard');
           } else if (userRole === 'extension_officer') {
             navigate('/extension-officer/dashboard');
