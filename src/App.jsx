@@ -21,6 +21,7 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminUserManagementPage from './pages/admin/AdminUserManagementPage';
+import AdminCropLibraryPage from './pages/admin/AdminCropLibraryPage';
 
 function App() {
   return (
@@ -52,9 +53,16 @@ function App() {
                 path="dashboard"
                 element={<AdminDashboardPage />}
               />
+
               <Route
                 path="users"
                 element={<AdminUserManagementPage />}
+              />
+
+              {/* FR-12.3: Crop Library & Expense Categories */}
+              <Route
+                path="crops"
+                element={<AdminCropLibraryPage />}
               />
             </Route>
           </Route>
@@ -68,6 +76,7 @@ function App() {
 }
 
 export default App;
+
 
 // import React from 'react';
 // import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
