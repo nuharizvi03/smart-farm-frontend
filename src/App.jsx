@@ -22,6 +22,7 @@ import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminUserManagementPage from './pages/admin/AdminUserManagementPage';
 import AdminCropLibraryPage from './pages/admin/AdminCropLibraryPage';
+import AdminExtensionOfficerPage from './pages/admin/AdminExtensionOfficerPage';
 
 function App() {
   return (
@@ -46,6 +47,7 @@ function App() {
             <Route path="/farmer/dashboard" element={<FarmerDashboardPage />} />
           </Route>
 
+          
           {/* Admin Portal */}
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route path="/admin" element={<AdminLayout />}>
@@ -64,8 +66,15 @@ function App() {
                 path="crops"
                 element={<AdminCropLibraryPage />}
               />
+
+              {/* FR-12.4: Extension Officer Management */}
+              <Route
+                path="extension-officers"
+                element={<AdminExtensionOfficerPage />}
+              />
             </Route>
           </Route>
+
 
           {/* Unknown Routes */}
           <Route path="*" element={<Navigate to="/" replace />} />
