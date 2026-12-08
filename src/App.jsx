@@ -23,6 +23,7 @@ import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminUserManagementPage from './pages/admin/AdminUserManagementPage';
 import AdminCropLibraryPage from './pages/admin/AdminCropLibraryPage';
 import AdminExtensionOfficerPage from './pages/admin/AdminExtensionOfficerPage';
+import AdminAuditLogsPage from './pages/admin/AdminAuditLogsPage';
 
 function App() {
   return (
@@ -72,6 +73,8 @@ function App() {
                 path="extension-officers"
                 element={<AdminExtensionOfficerPage />}
               />
+
+              <Route path="audit-logs" element={<AdminAuditLogsPage />} />
             </Route>
           </Route>
 
